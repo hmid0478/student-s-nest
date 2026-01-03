@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student's Nest Mess</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #0f172a;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: white;
+            border-bottom: 1px solid #dee2e6;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        .logo i {
+            margin-right: 0.5rem;
+        }
+        nav a {
+            margin-left: 1rem;
+            text-decoration: none;
+            color: #333;
+        }
+        
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .meal-timings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .meal i {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .meal h3 {
+            margin-bottom: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f8f8;
+        }
+
+        .mess-rules ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+
+        .mess-rules li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .mess-rules li:before {
+            content: "•";
+            position: absolute;
+            left: -20px;
+        }
+
+        .special-meal-form {
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+        }
+
+        .submit-btn {
+            background-color: #0f172a;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .submit-btn:hover {
+            background-color: #555;
+        }
+
+        .ffooter {
+            background-color: #ffffff;
+            padding: 4rem 0;
+            margin-top: auto;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .ffooter-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .ffooter-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .ffooter-section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 1.5rem;
+        }
+
+        .qquick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .qquick-links a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .qquick-links a:hover {
+            color: #111;
+        }
+
+        .ccontact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .ccontact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #555;
+        }
+
+
+        .ssocial-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .ssocial-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: color 0.2s ease;
+        }
+
+        .ssocial-links a:hover {
+            color: #111;
+        }
+
+        .instagram-logo {
+            transition: fill 0.3s ease; 
+            fill: #666; 
+        }
+        .instagram-logo:hover {
+            fill: #111; 
+        }
+
+        .ffooter-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #eaeaea;
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav {
+                margin-top: 1rem;
+            }
+            nav a {
+                margin-left: 0;
+                margin-right: 1rem;
+            }
+
+            .meal-timings {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .meal-timings {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils"></i>
+                Student's Nest Mess
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="room-selection.html">Room</a>
+                <a href="contact.html">Contact</a>
+                <a href="rules.html">Rules</a>
+            </nav>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title"><i class="far fa-clock"></i> Meal Timings</h2>
+            <div class="meal-timings">
+                <div class="meal">
+                    <i class="fas fa-mug-hot"></i>
+                    <h3>Breakfast</h3>
+                    <p>7:00 AM - 9:00 AM</p>
+                </div>
+                <div class="meal">
+                    <i class="fas fa-hamburger"></i>
+                    <h3>Lunch</h3>
+                    <p>12:00 PM - 2:00 PM</p>
+                </div>
+                <div class="meal">
+                    <i class="fas fa-cookie"></i>
+                    <h3>Snacks</h3>
+                    <p>4:30 PM - 5:30 PM</p>
+                </div>
+                <div class="meal">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Dinner</h3>
+                    <p>7:30 PM - 9:30 PM</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Weekly Menu</h2>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Day</th>
+                        <th>Breakfast</th>
+                        <th>Lunch</th>
+                        <th>Snacks</th>
+                        <th>Dinner</th>
+                    </tr>
+                    <tr>
+                        <td>Monday</td>
+                        <td>Paratha, Omelete</td>
+                        <td>Daal Chawal,Aloo Gobi</td>
+                        <td>Tea, Biscuits</td>
+                        <td>Curry Pakora,Rice</td>
+                    </tr>
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>Bread, Eggs</td>
+                        <td>Keema</td>
+                        <td>Coffee, Sandwich</td>
+                        <td>Fried Fish</td>
+                    </tr>
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>Saag, Makai Roti</td>
+                        <td>Curry Pakora,Rice</td>
+                        <td>Samosa, Tea</td>
+                        <td>Chicken Karahi</td>
+                    </tr>
+                    <tr>
+                        <td>Thursday</td>
+                        <td>Naan,Chana</td>
+                        <td>Karahi</td>
+                        <td>Pakora, Tea</td>
+                        <td>Daal mash, Roti</td>
+                    </tr>
+                    <tr>
+                        <td>Friday</td>
+                        <td>Bread & Butter/Jam</td>
+                        <td>Mixed Vegetable, Roti</td>
+                        <td>Dahi Bhalla</td>
+                        <td>Biryani</td>
+                    </tr>
+                    <tr>
+                        <td>Saturday</td>
+                        <td>Aloo Bhujia,Paratha</td>
+                        <td>Rice, Rajma</td>
+                        <td>Chaat</td>
+                        <td>Mixed Vegetable Rice</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>Nihari, Naan</td>
+                        <td>Biryani</td>
+                        <td>Aloo Tikki</td>
+                        <td>Korma</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Mess Rules</h2>
+            <div class="mess-rules">
+                <ul>
+                    <li>Students must carry their ID cards to the mess.</li>
+                    <li>Food will be served only during the specified timings.</li>
+                    <li>Wasting food is strictly prohibited.</li>
+                    <li>Maintain cleanliness and hygiene in the mess area.</li>
+                    <li>Outside food is not allowed in the mess.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-utensils"></i> Special Meal Request</h2>
+            <div class="special-meal-form">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-id">Student ID:</label>
+                        <input type="text" id="student-id" name="student-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dietary-requirement">Dietary Requirement:</label>
+                        <select id="dietary-requirement" name="dietary-requirement" required>
+                            <option value="">Select an option</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="other">Other (please specify)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="additional-info">Additional Information:</label>
+                         <textarea id="additional-info" name="additional-info"></textarea> 
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Request</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer class="ffooter">
+        <div class="ffooter-content">
+            <div class="ffooter-sections">
+                <div class="ffooter-section">
+                    <h2>Quick Links</h2>
+                    <div class="qquick-links">
+                        <a href="about.html">About Us</a>
+                        <a href="mess.html">Mess</a>
+                        <a href="rules.html">Rules & Regulations</a>
+                        <a href="room-selection.html">Rooms</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="ffooter-section">
+                    <h2>Contact Information</h2>
+                    <div class="ccontact-info">
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2v.01L12 11 4 6.01V6h16zM4 18v-9l8 5 8-5v9H4z"/>
+                            </svg>                              
+                            <span>info@studentsnest.com</span>
+                        </div>
+                        <div class="ccontact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                <path d="M6.62 10.79a15.91 15.91 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27 11.36 11.36 0 003.58.57 1 1 0 011 1v3.44a1 1 0 01-.91 1A19.42 19.42 0 012 4.91 1 1 0 013 4h3.44a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.26 1.11z"/>
+                              </svg>
+                              
+                            <span>(+92) 312-0887084</span>
+                        </div>
+                        <div class="ccontact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 112.5-2.5 2.5 2.5 0 01-2.5 2.5z"/>
+                              </svg>
+                              
+                            <span>UET Hostels</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ffooter-section">
+                    <h2>Follow Us</h2>
+                    <div class="ssocial-links">
+                        <a href="https://www.facebook.com/share/1CqjZcBfHr/?mibextid=LQQJ4d" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" class="instagram-logo">
+                                <path d="M24 12C24 5.373 18.627 0 12 0S0 5.373 0 12c0 5.991 4.388 10.954 10.125 11.854v-8.385H7.078V12h3.047V9.356c0-3.007 1.793-4.668 4.532-4.668 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.49 0-1.952.927-1.952 1.875V12h3.328l-.531 3.469h-2.797v8.385C19.612 22.954 24 17.991 24 12z"/>
+                              </svg>
+                              
+                                                          
+                        </a>
+
+                        <a href="https://x.com/hmidali046" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" class="instagram-logo">
+                                <path d="M23.954 4.569c-.885.392-1.83.656-2.825.775 1.014-.609 1.794-1.574 2.163-2.724-.949.555-2.005.959-3.127 1.184-.897-.959-2.178-1.558-3.594-1.558-2.717 0-4.917 2.201-4.917 4.917 0 .386.045.762.127 1.124-4.083-.205-7.697-2.159-10.125-5.134-.423.722-.666 1.561-.666 2.475 0 1.708.87 3.216 2.188 4.099-.807-.026-1.566-.248-2.228-.616v.062c0 2.385 1.693 4.374 3.946 4.828-.413.111-.849.171-1.296.171-.317 0-.626-.03-.928-.086.627 1.956 2.445 3.379 4.6 3.419-1.68 1.319-3.809 2.105-6.102 2.105-.396 0-.787-.023-1.175-.067 2.179 1.397 4.768 2.211 7.557 2.211 9.054 0 14.002-7.496 14.002-13.986 0-.213-.004-.425-.013-.636.961-.694 1.797-1.562 2.457-2.549z"/>
+                              </svg>
+                                   
+                        </a>
+
+                        <a href="https://www.instagram.com/_hamid_0478/profilecard/?igsh=djc0YjdiaHE3amRn" aria-label="Instagram">
+                            <svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="44" height="44" class="instagram-logo">
+                            <path d="M16.98 2H7.02A5.02 5.02 0 002 7.02v9.96A5.02 5.02 0 007.02 22h9.96A5.02 5.02 0 0022 16.98V7.02A5.02 5.02 0 0016.98 2zm3 14.98A3 3 0 0116.98 20H7.02a3 3 0 01-3-3.02V7.02a3 3 0 013-3h9.96a3 3 0 013.02 3v9.96z"/>
+                            <path d="M12 7a5 5 0 105 5 5 5 0 00-5-5zm0 8a3 3 0 113-3 3 3 0 01-3 3z"/><circle cx="16.5" cy="7.5" r="1.5"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ffooter-bottom">
+                <p>&copy; 2024 Student's Nest. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student's Nest - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:  sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 2rem;
+            border-right: 1px solid #eee;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #111;
+            text-decoration: none;
+        }
+        img{
+            width: 100px;
+            height: 70px;
+        }
+  
+       
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            padding: 0.75rem;
+            text-decoration: none;
+            color: #555;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        
+
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #555;
+            font-size: 0.875rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-change {
+            font-size: 0.875rem;
+            color: #555;
+        }
+
+        .metric-change.positive {
+            color: #22c55e;
+        }
+
+        .metric-change.negative {
+            color: #ef4444;
+        }
+
+        .settings-link {
+            display: block;
+            text-align: center;
+            color:white;
+            padding: 0.875rem;
+            text-decoration: none;
+            font-size: 0.875rem;
+            margin-top: 2rem;
+            border: none;
+            border-radius: 4px;
+            background-color:#666 ;
+        }
+
+        .settings-link:hover {
+            color: #111;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            body {
+                flex-direction: column;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="pic.jpg" alt="Student's Nest logo">
+            Student's Nest
+        </a>
+        <nav class="nav-links">
+            <a>Dashboard</a>
+            <a>Student Management</a>
+            <a>Room Allocation</a>
+            <a>Fee Management</a>
+            <a>Complaints</a>
+            <a>Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+        </header>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span>Total Students</span>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="metric-value">1,234</div>
+                <div class="metric-change positive">+20 from last month</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span>Room Occupancy</span>
+                    <i class="fas fa-bed"></i>
+                </div>
+                <div class="metric-value">89%</div>
+                <div class="metric-change positive">+2% from last month</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span>Fee Collection</span>
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="metric-value">$234,567</div>
+                <div class="metric-change positive">+12% from last month</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span>Open Complaints</span>
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="metric-value">23</div>
+                <div class="metric-change negative">-5 from last week</div>
+            </div>
+        </div>
+
+        <button class="settings-link">Manage System Settings</button>
+    </main>
+</body>
+</html>

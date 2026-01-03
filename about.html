@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Student's Nest</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:  sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+            background-color: #f8fafc;
+        }
+
+        header {
+            background-color: white;
+            border-bottom: 1px solid #dee2e6;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            width: 100px;
+            height: 70px;
+            margin-right: 0.5rem;
+        }
+        nav a {
+            margin-left: 1rem;
+            text-decoration: none;
+            color: #333;
+        }
+
+        main {
+            padding: 4rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #4b5563;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature h3 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .feature p {
+            color: #4b5563;
+        }
+
+        .team {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 2rem;
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 220px;
+        }
+
+        .team-member img {
+            width: 140px;
+             height: 140px; 
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        
+        }
+        .h{
+            object-position: top;
+        }
+
+        .team-member h3 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: #4b5563;
+            font-size: 0.875rem;
+        }
+        
+        .ffooter {
+            background-color: #ffffff;
+            padding: 4rem 0;
+            margin-top: auto;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .ffooter-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .ffooter-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .ffooter-section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 1.5rem;
+        }
+
+        .qquick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .qquick-links a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .qquick-links a:hover {
+            color: #111;
+        }
+
+        .ccontact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .ccontact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #555;
+        }
+
+
+        .ssocial-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .ssocial-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: color 0.2s ease;
+        }
+        .ssocial-links i{
+            width: 20px;
+        }
+
+        .ssocial-links a:hover {
+            color: #111;
+        }
+
+        .instagram-logo {
+            transition: fill 0.3s ease; 
+            fill: #666; 
+        }
+        .instagram-logo:hover {
+            fill: #111; 
+        }
+
+        .ffooter-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #eaeaea;
+            color: #666;
+            font-size: 0.875rem;
+        }
+       
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav {
+                margin-top: 1rem;
+            }
+            nav a {
+                margin-left: 0;
+                margin-right: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .team-members {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="pic.jpg" alt="Student's Nest Logo">
+            Student's Nest
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="room-selection.html">Room</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>About Student's Nest</h1>
+                <p>Student's Nest is a comprehensive hostel administration system designed to simplify and streamline the management of student accommodations.</p>
+            </section>
+
+            <section class="features">
+                <div class="feature">
+                    <h3>Efficient Management</h3>
+                    <p>Our system provides tools for efficient room allocation, fee management, and maintenance tracking, saving time and reducing administrative overhead.</p>
+                </div>
+                <div class="feature">
+                    <h3>Student-Centric Approach</h3>
+                    <p>We prioritize student needs with features like online room selection, easy fee payment, and a platform for submitting and tracking maintenance requests.</p>
+                </div>
+                <div class="feature">
+                    <h3>Data-Driven Insights</h3>
+                    <p>Gain valuable insights into occupancy rates, fee collection, and maintenance trends to make informed decisions and improve hostel operations.</p>
+                </div>
+            </section>
+
+            <section class="team">
+                <h2>Our Team</h2>
+                <div class="team-members">
+                    <div class="team-member">
+                        <img class="h" src="hhhh.jpg" alt="Hamid Ali">
+                        <h3>Hamid Ali</h3>
+ 
+                    </div>
+                    <div class="team-member">
+                        <img src="uuu.jpg" alt="Umer Farooq">
+                        <h3>Umer Farooq</h3> 
+                    </div>
+                    <div class="team-member">
+                        <img src="zz.jpg" alt="Zubair Yousaf">
+                        <h3>Zubair Yousaf</h3> 
+                    </div>
+                    <div class="team-member">
+                        <img src="111.jpg" alt="Komal Sharafat">
+                        <h3>Komal Sharafat</h3>
+                    </div>
+                    <div class="team-member">
+                        <img src="111.jpg" alt="Mehroo Latif">
+                        <h3>Mehroo Latif</h3>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="ffooter">
+        <div class="ffooter-content">
+            <div class="ffooter-sections">
+                <div class="ffooter-section">
+                    <h2>Quick Links</h2>
+                    <div class="qquick-links">
+                        <a href="about.html">About Us</a>
+                        <a href="mess.html">Mess</a>
+                        <a href="rules.html">Rules & Regulations</a>
+                        <a href="room-selection.html">Rooms</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="ffooter-section">
+                    <h2>Contact Information</h2>
+                    <div class="ccontact-info">
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2v.01L12 11 4 6.01V6h16zM4 18v-9l8 5 8-5v9H4z"/>
+                            </svg>                              
+                            <span>info@studentsnest.com</span>
+                        </div>
+                        <div class="ccontact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                <path d="M6.62 10.79a15.91 15.91 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27 11.36 11.36 0 003.58.57 1 1 0 011 1v3.44a1 1 0 01-.91 1A19.42 19.42 0 012 4.91 1 1 0 013 4h3.44a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.26 1.11z"/>
+                              </svg>
+                              
+                            <span>(+92) 312-0887084</span>
+                        </div>
+                        <div class="ccontact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 112.5-2.5 2.5 2.5 0 01-2.5 2.5z"/>
+                              </svg>
+                              
+                            <span>UET Hostels</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ffooter-section">
+                    <h2>Follow Us</h2>
+                    <div class="ssocial-links">
+                        <a href="https://www.facebook.com/share/1CqjZcBfHr/?mibextid=LQQJ4d" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" class="instagram-logo">
+                                <path d="M24 12C24 5.373 18.627 0 12 0S0 5.373 0 12c0 5.991 4.388 10.954 10.125 11.854v-8.385H7.078V12h3.047V9.356c0-3.007 1.793-4.668 4.532-4.668 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.49 0-1.952.927-1.952 1.875V12h3.328l-.531 3.469h-2.797v8.385C19.612 22.954 24 17.991 24 12z"/>
+                              </svg>
+                              
+                                                          
+                        </a>
+
+                        <a href="https://x.com/hmidali046" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" class="instagram-logo">
+                                <path d="M23.954 4.569c-.885.392-1.83.656-2.825.775 1.014-.609 1.794-1.574 2.163-2.724-.949.555-2.005.959-3.127 1.184-.897-.959-2.178-1.558-3.594-1.558-2.717 0-4.917 2.201-4.917 4.917 0 .386.045.762.127 1.124-4.083-.205-7.697-2.159-10.125-5.134-.423.722-.666 1.561-.666 2.475 0 1.708.87 3.216 2.188 4.099-.807-.026-1.566-.248-2.228-.616v.062c0 2.385 1.693 4.374 3.946 4.828-.413.111-.849.171-1.296.171-.317 0-.626-.03-.928-.086.627 1.956 2.445 3.379 4.6 3.419-1.68 1.319-3.809 2.105-6.102 2.105-.396 0-.787-.023-1.175-.067 2.179 1.397 4.768 2.211 7.557 2.211 9.054 0 14.002-7.496 14.002-13.986 0-.213-.004-.425-.013-.636.961-.694 1.797-1.562 2.457-2.549z"/>
+                              </svg>
+                                   
+                        </a>
+
+                        <a href="https://www.instagram.com/_hamid_0478/profilecard/?igsh=djc0YjdiaHE3amRn" aria-label="Instagram">
+                            <svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="44" height="44" class="instagram-logo">
+                            <path d="M16.98 2H7.02A5.02 5.02 0 002 7.02v9.96A5.02 5.02 0 007.02 22h9.96A5.02 5.02 0 0022 16.98V7.02A5.02 5.02 0 0016.98 2zm3 14.98A3 3 0 0116.98 20H7.02a3 3 0 01-3-3.02V7.02a3 3 0 013-3h9.96a3 3 0 013.02 3v9.96z"/>
+                            <path d="M12 7a5 5 0 105 5 5 5 0 00-5-5zm0 8a3 3 0 113-3 3 3 0 01-3 3z"/><circle cx="16.5" cy="7.5" r="1.5"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+         
+
+            <div class="ffooter-bottom">
+                <p>&copy; 2024 Student's Nest. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
